@@ -10,7 +10,7 @@ import {
   setMode, setRecipientEmail, setRecipientName, setSendEmail, updateSignature,
 } from "@/store/slices/issueSlice";
 import { LIMITS, plural } from "@/lib/site";
-import { TITLE_WIDTH } from "@/lib/certificateCanvas";
+import { BACKGROUNDS, TITLE_WIDTH, backgroundKey } from "@/lib/certificateCanvas";
 import { withSignatureSpeaker } from "@/lib/signatures";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -117,6 +117,26 @@ export default function IssueForm() {
               <button type="button" aria-pressed={fields.header === "prive"} onClick={() => dispatch(setField({ key: "header", value: "prive" }))}>Privé</button>
             </div>
             <span className="hint">Privé Team for members&rsquo; staff, Privé alone for members themselves.</span>
+          </div>
+
+          <div className="field">
+            <span className="label" id="bg-label">Background</span>
+            <div className="bg-picker" role="group" aria-labelledby="bg-label">
+              {Object.entries(BACKGROUNDS).map(([key, bg]) => (
+                <button key={key} type="button" className="bg-picker__option"
+                  aria-pressed={backgroundKey(fields.background) === key}
+                  onClick={() => dispatch(setField({ key: "background", value: key }))}>
+                  <span className="bg-picker__thumb" aria-hidden="true">
+                    <img src={bg.src} alt="" style={{ left: `${bg.x}%`, top: `${(bg.y / 72.25) * 100}%`, width: `${bg.size}%`, opacity: Math.min(1, bg.alpha * 4) }} />
+                  </span>
+                  <span className="bg-picker__text">
+                    <b>{bg.label}</b>
+                    <small>{bg.hint}</small>
+                  </span>
+                </button>
+              ))}
+            </div>
+            <span className="hint">The faint artwork behind the text. Every certificate in this run gets the same one.</span>
           </div>
 
           <div className="field">

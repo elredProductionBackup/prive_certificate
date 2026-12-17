@@ -52,6 +52,7 @@ async function issueOne(token, formFields, signatures, recipient, sendEmail) {
     const png = await renderCertificatePng({
       ...fields,
       signatures, // drawn into the PNG only; nothing extra is sent to the API
+      // fields.background (the artwork behind the text) is likewise PNG-only
       recipientName: recipient.name,
       certificateId,
       verifyUrl: verifyUrl || verifyLink(certificateId),

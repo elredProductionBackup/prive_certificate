@@ -1,13 +1,14 @@
 "use client";
 import { QRCodeSVG } from "qrcode.react";
 import { verifyHost, verifyLink } from "@/lib/site";
-import { TITLE_WIDTH, certMetaLine } from "@/lib/certificateCanvas";
+import { BACKGROUNDS, TITLE_WIDTH, backgroundKey, certMetaLine } from "@/lib/certificateCanvas";
 
 /**
  * The certificate artwork in HTML/CSS (app/certificate.css), matching the
  * canvas in lib/certificateCanvas.js. Used where there's no stored PNG to show:
  * the home page sample and revoked certificates.
  * header "priveTeam" -> Privé Team logo, "prive" -> Privé logo.
+ * background: a key of BACKGROUNDS ("guilloche" when missing).
  */
 export default function Certificate({ cert, revoked = false, placeholderName = "Recipient name" }) {
   const name = cert.recipientName?.trim();
@@ -18,10 +19,11 @@ export default function Certificate({ cert, revoked = false, placeholderName = "
   const team = cert.header !== "prive";
   const titleWidth = Math.min(TITLE_WIDTH.max, Math.max(TITLE_WIDTH.min, Number(cert.titleWidth) || TITLE_WIDTH.default));
   const meta = certMetaLine(cert);
+  const bg = backgroundKey(cert.background);
 
   return (
     <div className="cert" role="img" aria-label={`Certificate presented to ${name || "recipient"} for ${cert.programTitle}`}>
-      <img className="cert__guilloche" src="/brand/guilloche.svg" alt="" aria-hidden="true" />
+      <img className={`cert__art cert__art--${bg}`} src={BACKGROUNDS[bg].src} alt="" aria-hidden="true" />
       <div className="cert__border cert__border--outer" />
       <div className="cert__border cert__border--inner" />
 

@@ -16,12 +16,11 @@
   font-family: "Inter", Arial, sans-serif;
 }
 
-/* Faint gold guilloche behind the text */
-.cert__guilloche {
-  position: absolute; left: 55.5cqw; top: 6.6cqw;
-  width: 58.7cqw; height: 58.7cqw;
-  opacity: 0.16; pointer-events: none; user-select: none;
-}
+/* Faint background artwork behind the text. Position, size and opacity
+   match BACKGROUNDS in lib/certificateCanvas.js. */
+.cert__art { position: absolute; pointer-events: none; user-select: none; }
+.cert__art--guilloche { left: 55.5cqw; top: 6.6cqw; width: 58.7cqw; height: 58.7cqw; opacity: 0.16; }
+.cert__art--distribution { left: 58.6cqw; top: 15cqw; width: 44cqw; height: 44cqw; opacity: 0.36; }
 
 /* Gold double frame */
 .cert__border { position: absolute; pointer-events: none; }
